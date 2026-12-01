@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Practice for Business Analysts</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+</head>
+<body>
+  <header>
+    <h1>SQL Practice for Business Analysts</h1>
+    <select id="dataset-select">
+      <option value="ecommerce">E-Commerce</option>
+    </select>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <h2>Schema</h2>
+      <div id="schema-browser"></div>
+      <h2>Challenges</h2>
+      <div id="challenge-list"></div>
+      <div id="progress-stats"></div>
+    </aside>
+
+    <section id="editor-section">
+      <div id="editor-container"></div>
+      <div class="toolbar">
+        <button id="run-btn">▶ Run (Ctrl+Enter)</button>
+        <button id="clear-btn">Clear</button>
+        <button id="reset-btn">Reset DB</button>
+      </div>
+      <div id="results-container">
+        <div id="results-info"></div>
+        <div id="results-table"></div>
+      </div>
+      <div id="error-display" class="hidden"></div>
+    </section>
+
+    <aside id="challenge-panel" class="hidden">
+      <h2 id="challenge-title"></h2>
+      <p id="challenge-question"></p>
+      <div class="challenge-actions">
+        <button id="hint-btn">💡 Get Hint</button>
+        <button id="check-btn">✓ Check Answer</button>
+        <button id="expected-btn">👁 Show Expected Output</button>
+        <button id="solution-btn">🔓 Show Solution</button>
+      </div>
+      <div id="hint-display"></div>
+      <div id="feedback-display"></div>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
