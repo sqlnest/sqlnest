@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sqlnest — SQL Practice for Business Analysts</title>
   <meta name="description" content="Practice SQL with realistic datasets. 15 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+
+  <!-- Open Graph (link previews on social media) -->
+  <meta property="og:title" content="sqlnest — SQL Practice for Business Analysts">
+  <meta property="og:description" content="Practice SQL with realistic datasets. 15 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
+  <meta property="og:image" content="https://sqlnest.dev/favicon.png">
+  <meta property="og:url" content="https://sqlnest.dev">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="sqlnest — SQL Practice for Business Analysts">
+  <meta name="twitter:description" content="Practice SQL with realistic datasets. 15 guided challenges. Free, browser-based.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -404,7 +417,7 @@
       <div class="label">Challenges</div>
     </div>
     <div class="stat">
-      <div class="number">0</div>
+      <div class="number">Zero</div>
       <div class="label">Setup Required</div>
     </div>
   </div>
@@ -474,9 +487,9 @@
   <section class="email-section" id="email">
     <h2>Get 10 free SQL challenges</h2>
     <p>Enter your email and I'll send you 10 SQL challenges with a realistic dataset — plus tips for business analysts learning SQL.</p>
-    <form class="email-form" action="#" method="post" onsubmit="handleEmailSubmit(event)">
-      <input type="email" placeholder="you@example.com" required id="email-input">
-      <button type="submit">Send Me Challenges</button>
+    <form class="email-form" id="email-form">
+      <input type="email" placeholder="you@example.com" required id="email-input" name="email">
+      <button type="submit" id="email-btn">Send Me Challenges</button>
     </form>
     <p class="email-note">No spam. Unsubscribe anytime. Your email stays private.</p>
   </section>
@@ -499,16 +512,27 @@
   </footer>
 
   <script>
-    function handleEmailSubmit(e) {
+    document.getElementById('email-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const email = document.getElementById('email-input').value;
-      // TODO: Replace with your ConvertKit/Mailchimp form action
-      // For now, show a success message
-      const form = e.target;
-      form.innerHTML = '<p style="color: var(--green); font-weight: 600; font-size: 16px;">✅ Check your inbox! Your challenges are on the way.</p>';
-      // In production, you'd POST to ConvertKit/Mailchimp here
-      console.log('Email captured:', email);
-    }
+      const btn = document.getElementById('email-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      // TODO: Replace with ConvertKit/Mailchimp form action
+      // Example for ConvertKit:
+      // fetch('https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ email: email, api_key: 'YOUR_API_KEY' })
+      // })
+
+      // For now, show success message
+      setTimeout(() => {
+        document.getElementById('email-form').innerHTML =
+          '<p style="color: var(--green); font-weight: 600; font-size: 16px;">✅ Check your inbox! Your challenges are on the way.</p>';
+      }, 1000);
+    });
   </script>
 
 </body>
