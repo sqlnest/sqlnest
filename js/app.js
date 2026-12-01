@@ -119,15 +119,77 @@ async function resetDatabase() {
 
 function renderSchema(datasetName) {
   const schema = DB.getSchema(datasetName);
+  const db = DB.getDb();
   const container = document.getElementById('schema-browser');
   container.innerHTML = '';
 
   for (const [tableName, columns] of Object.entries(schema)) {
-    const div = document.createElement('div');
-    div.className = 'schema-table';
-    div.innerHTML = `<h3>${tableName}</h3><ul>` +
-      columns.map(c => `<li>${c.name} <span class="col-type">${c.type}${c.pk ? ' PK' : ''}${c.fk ? ' FK' : ''}</span></li>`).join('') +
-      '</ul>';
-    container.appendChild(div);
+    // Get row count
+    let rowCount = '';
+    try {
+      const result = db.exec(`SELECT COUNT(*) FROM ${tableName}`);
+      if (result.length > 0) {
+        rowCount = result[0].values[0][0].toLocaleString();
+      }
+    } catch (e) {
+      rowCount = '?';
+    }
+
+    const tableDiv = document.createElement('div');
+    tableDiv.className = 'schema-table';
+
+    // Table header (clickable to expand/collapse + click to insert)
+    const header = document.createElement('div');
+    header.className = 'schema-table-header';
+    header.innerHTML = `
+      <span class="schema-toggle">▶</span>
+      <span class="schema-table-name" title="Click to insert into editor">${tableName}</span>
+      <span class="schema-row-count">${rowCount} rows</span>
+    `;
+    tableDiv.appendChild(header);
+
+    // Column list (hidden by default)
+    const colList = document.createElement('ul');
+    colList.className = 'schema-columns hidden';
+    columns.forEach(c => {
+      const li = document.createElement('li');
+      li.className = 'schema-column';
+      li.innerHTML = `
+        <span class="schema-col-name" title="Click to insert into editor">${c.name}</span>
+        <span class="col-type">${c.type}${c.pk ? ' PK' : ''}${c.fk ? ' FK→' + c.fk.split('.')[0] : ''}</span>
+      `;
+      // Click column name → insert into editor
+      li.querySelector('.schema-col-name').addEventListener('click', (e) => {
+        e.stopPropagation();
+        insertIntoEditor(c.name);
+      });
+      colList.appendChild(li);
+    });
+    tableDiv.appendChild(colList);
+
+    // Toggle expand/collapse
+    header.addEventListener('click', (e) => {
+      if (e.target.classList.contains('schema-table-name')) {
+        // Click on table name → insert into editor
+        insertIntoEditor(tableName);
+      } else {
+        // Click elsewhere on header → toggle
+        const toggle = header.querySelector('.schema-toggle');
+        const isHidden = colList.classList.contains('hidden');
+        colList.classList.toggle('hidden');
+        toggle.textContent = isHidden ? '▼' : '▶';
+      }
+    });
+
+    container.appendChild(tableDiv);
+  }
+}
+
+function insertIntoEditor(text) {
+  if (window.Editor && window.Editor.insertText) {
+    Editor.insertText(text);
+  } else {
+    const current = Editor.getQuery();
+    Editor.setQuery(current + (current ? ' ' : '') + text);
   }
 }

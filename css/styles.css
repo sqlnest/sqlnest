@@ -54,11 +54,35 @@ aside, section { padding: 16px; overflow-y: auto; }
 h2 { font-size: 14px; color: #89b4fa; margin-bottom: 8px; margin-top: 16px; }
 h2:first-child { margin-top: 0; }
 
-.schema-table { margin-bottom: 12px; }
-.schema-table h3 { font-size: 13px; color: #fab387; margin-bottom: 4px; }
-.schema-table ul { list-style: none; font-size: 12px; color: #a6adc8; }
-.schema-table li { padding: 2px 0; }
-.schema-table .col-type { color: #6c7086; font-size: 11px; }
+.schema-table { margin-bottom: 8px; border-radius: 6px; overflow: hidden; }
+.schema-table-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #313244;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+.schema-table-header:hover { background: #45475a; }
+.schema-toggle { font-size: 10px; color: #89b4fa; width: 12px; }
+.schema-table-name {
+  color: #fab387;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+}
+.schema-table-name:hover { text-decoration: underline; color: #f5c2e7; }
+.schema-row-count { font-size: 10px; color: #6c7086; white-space: nowrap; }
+.schema-columns { list-style: none; font-size: 12px; color: #a6adc8; padding: 4px 0 4px 20px; }
+.schema-columns.hidden { display: none; }
+.schema-column { padding: 3px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.schema-col-name { color: #89dceb; cursor: pointer; }
+.schema-col-name:hover { text-decoration: underline; color: #f5c2e7; }
+.schema-table .col-type { color: #6c7086; font-size: 11px; text-align: right; }
 
 .challenge-item { padding: 8px; margin-bottom: 4px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 6px; }
 .challenge-item:hover { background: #313244; }

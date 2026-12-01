@@ -20,5 +20,11 @@ function initEditor() {
 
 function getQuery() { return editor ? editor.getValue().trim() : ''; }
 function setQuery(sql) { if (editor) editor.setValue(sql); }
+function getEditor() { return editor; }
+function insertText(text) {
+  if (!editor) return;
+  editor.replaceSelection(text);
+  editor.focus();
+}
 
-window.Editor = { initEditor, getQuery, setQuery };
+window.Editor = { initEditor, getQuery, setQuery, getEditor, insertText };
