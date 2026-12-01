@@ -20,6 +20,15 @@ header {
 
 header h1 { font-size: 18px; }
 header select { padding: 6px 12px; border-radius: 6px; background: #313244; color: #cdd6f4; border: 1px solid #45475a; }
+.logo-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #89b4fa;
+  text-decoration: none;
+  margin-right: 16px;
+}
+.logo-link:hover { color: #b4d0fb; }
 
 main {
   display: grid;

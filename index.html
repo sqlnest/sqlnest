@@ -3,63 +3,513 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SQL Practice for Business Analysts</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <title>sqlnest — SQL Practice for Business Analysts</title>
+  <meta name="description" content="Practice SQL with realistic datasets. 15 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1e1e2e;
+      --bg-card: #181825;
+      --bg-elevated: #313244;
+      --text: #cdd6f4;
+      --text-muted: #a6adc8;
+      --text-dim: #6c7086;
+      --accent: #89b4fa;
+      --accent-hover: #b4d0fb;
+      --green: #a6e3a1;
+      --yellow: #f9e2af;
+      --pink: #f5c2e7;
+      --orange: #fab387;
+      --red: #f38ba8;
+      --border: #313244;
+      --border-light: #45475a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .logo span { color: var(--text-dim); }
+    nav .nav-links { display: flex; gap: 24px; align-items: center; }
+    nav .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--text); }
+    .btn-nav {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-nav:hover { background: var(--accent-hover); }
+
+    /* --- Hero --- */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero-content h1 .highlight { color: var(--accent); }
+    .hero-content p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .hero-visual .mockup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mockup-dot.red { background: var(--red); }
+    .mockup-dot.yellow { background: var(--yellow); }
+    .mockup-dot.green { background: var(--green); }
+    .mockup-title { font-size: 12px; color: var(--text-dim); margin-left: 8px; font-family: 'JetBrains Mono', monospace; }
+    .hero-visual pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .hero-visual .keyword { color: var(--accent); }
+    .hero-visual .string { color: var(--green); }
+    .hero-visual .comment { color: var(--text-dim); font-style: italic; }
+    .hero-visual .result {
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hero-visual .result span { color: var(--green); }
+
+    /* --- Stats --- */
+    .stats {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat {
+      text-align: center;
+      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .stat .number { font-size: 32px; font-weight: 800; color: var(--accent); }
+    .stat .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* --- Features --- */
+    .features {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+    .features h2 {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .features .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 48px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+    /* --- Email Capture --- */
+    .email-section {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 48px 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+    .email-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .email-section p { color: var(--text-muted); margin-bottom: 24px; font-size: 16px; }
+    .email-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .email-form input {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-form input:focus { border-color: var(--accent); }
+    .email-form button {
+      background: var(--accent);
+      color: var(--bg);
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .email-form button:hover { background: var(--accent-hover); }
+    .email-note { font-size: 12px; color: var(--text-dim); margin-top: 12px; }
+
+    /* --- Challenges Preview --- */
+    .challenges-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 40px;
+    }
+    .challenges-section h2 { font-size: 32px; font-weight: 700; text-align: center; margin-bottom: 12px; }
+    .challenges-section .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 32px; }
+    .challenge-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .challenge-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .difficulty-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .difficulty-badge.beginner { background: var(--green); color: var(--bg); }
+    .difficulty-badge.intermediate { background: var(--yellow); color: var(--bg); }
+    .difficulty-badge.advanced { background: var(--red); color: var(--bg); }
+
+    /* --- CTA --- */
+    .cta-section {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .cta-section h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+    .cta-section p { color: var(--text-muted); margin-bottom: 24px; font-size: 16px; }
+
+    /* --- Footer --- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer .footer-left { font-size: 13px; color: var(--text-dim); }
+    footer .footer-links { display: flex; gap: 20px; }
+    footer .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; }
+    footer .footer-links a:hover { color: var(--accent); }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 32px; }
+      .hero-content h1 { font-size: 32px; }
+      .stats { grid-template-columns: repeat(2, 1fr); padding: 0 20px 40px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .challenge-list { grid-template-columns: 1fr; }
+      .email-form { flex-direction: column; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>SQL Practice for Business Analysts</h1>
-    <select id="dataset-select">
-      <option value="ecommerce">E-Commerce</option>
-    </select>
-  </header>
 
-  <main>
-    <aside id="sidebar">
-      <h2>Schema</h2>
-      <div id="schema-browser"></div>
-      <h2>Challenges</h2>
-      <div id="challenge-list"></div>
-      <div id="progress-stats"></div>
-    </aside>
+  <!-- Navigation -->
+  <nav>
+    <a href="/" class="logo">sql<span>nest</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#challenges">Challenges</a>
+      <a href="/app/">Launch Tool</a>
+      <a href="#email" class="btn-nav">Get Free Challenges</a>
+    </div>
+  </nav>
 
-    <section id="editor-section">
-      <div id="editor-container"></div>
-      <div class="toolbar">
-        <button id="run-btn">▶ Run (Ctrl+Enter)</button>
-        <button id="clear-btn">Clear</button>
-        <button id="reset-btn">Reset DB</button>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Learn SQL by <span class="highlight">doing</span>, not watching</h1>
+      <p>Practice with realistic business data. 15 guided challenges from beginner to advanced. Runs in your browser — no setup, no installation, no cost.</p>
+      <div class="hero-buttons">
+        <a href="/app/" class="btn-primary">▶ Launch SQL Sandbox</a>
+        <a href="#email" class="btn-secondary">Get Free Challenges</a>
       </div>
-      <div id="results-container">
-        <div id="results-info"></div>
-        <div id="results-table"></div>
+    </div>
+    <div class="hero-visual">
+      <div class="mockup-header">
+        <span class="mockup-dot red"></span>
+        <span class="mockup-dot yellow"></span>
+        <span class="mockup-dot green"></span>
+        <span class="mockup-title">sqlnest.dev — SQL Editor</span>
       </div>
-      <div id="error-display" class="hidden"></div>
-    </section>
+      <pre><code><span class="keyword">SELECT</span> c.first_name, c.last_name,
+       <span class="keyword">SUM</span>(o.total_amount) <span class="keyword">AS</span> total_spent
+<span class="keyword">FROM</span> customers c
+<span class="keyword">JOIN</span> orders o <span class="keyword">ON</span> c.customer_id = o.customer_id
+<span class="keyword">GROUP BY</span> c.customer_id
+<span class="keyword">ORDER BY</span> total_spent <span class="keyword">DESC</span>
+<span class="keyword">LIMIT</span> 10;</code></pre>
+      <div class="result">→ <span>10 rows returned in 2.3ms</span></div>
+    </div>
+  </section>
 
-    <aside id="challenge-panel" class="hidden">
-      <h2 id="challenge-title"></h2>
-      <p id="challenge-question"></p>
-      <div class="challenge-actions">
-        <button id="hint-btn">💡 Get Hint</button>
-        <button id="check-btn">✓ Check Answer</button>
-        <button id="expected-btn">👁 Show Expected Output</button>
-        <button id="solution-btn">🔓 Show Solution</button>
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="number">500</div>
+      <div class="label">Customers</div>
+    </div>
+    <div class="stat">
+      <div class="number">5,000</div>
+      <div class="label">Orders</div>
+    </div>
+    <div class="stat">
+      <div class="number">15</div>
+      <div class="label">Challenges</div>
+    </div>
+    <div class="stat">
+      <div class="number">0</div>
+      <div class="label">Setup Required</div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <h2>Everything you need to master SQL</h2>
+    <p class="subtitle">Built for business analysts who want to go beyond "SELECT *" and actually solve real problems.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🗄️</div>
+        <h3>Realistic Data</h3>
+        <p>500 customers, 200 products, 5,000 orders, and 2,000+ reviews. Not toy data — real business scenarios.</p>
       </div>
-      <div id="hint-display"></div>
-      <div id="feedback-display"></div>
-    </aside>
-  </main>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Guided Challenges</h3>
+        <p>15 challenges from beginner to advanced. JOINs, window functions, CTEs, RFM analysis, and more.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Tiered Hints</h3>
+        <p>Stuck? Get hints that guide you without giving away the answer. Learn by struggling, not copying.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Feedback</h3>
+        <p>Run your query and see results instantly. Wrong answer? Get specific feedback on what to fix.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Schema Browser</h3>
+        <p>Explore tables and columns. Click any name to insert it into your query. Foreign keys show relationships.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Progress Tracking</h3>
+        <p>Your progress is saved in your browser. Pick up where you left off, anytime.</p>
+      </div>
+    </div>
+  </section>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
-  <script src="js/database.js"></script>
-  <script src="js/editor.js"></script>
-  <script src="js/challenges.js"></script>
-  <script src="js/progress.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Challenges Preview -->
+  <section class="challenges-section" id="challenges">
+    <h2>15 challenges, 3 difficulty levels</h2>
+    <p class="subtitle">From "SELECT all customers" to "RFM segmentation" — there's something for everyone.</p>
+    <div class="challenge-list">
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> All Customers</div>
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> US Customers Only</div>
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> Premium Products</div>
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> Order Status Breakdown</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Customers with No Orders</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Top 10 by Revenue</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Revenue by Category</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Monthly Order Trend</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> High-Value Customers</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Product Review Summary</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Customer Ranking (Window Fn)</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Month-over-Month Growth</div>
+    </div>
+    <div style="text-align: center; margin-top: 24px;">
+      <a href="/app/" class="btn-primary">Try All 15 Challenges →</a>
+    </div>
+  </section>
+
+  <!-- Email Capture -->
+  <section class="email-section" id="email">
+    <h2>Get 10 free SQL challenges</h2>
+    <p>Enter your email and I'll send you 10 SQL challenges with a realistic dataset — plus tips for business analysts learning SQL.</p>
+    <form class="email-form" action="#" method="post" onsubmit="handleEmailSubmit(event)">
+      <input type="email" placeholder="you@example.com" required id="email-input">
+      <button type="submit">Send Me Challenges</button>
+    </form>
+    <p class="email-note">No spam. Unsubscribe anytime. Your email stays private.</p>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Ready to practice?</h2>
+    <p>The sandbox is free, runs in your browser, and takes zero setup. Start writing SQL in 30 seconds.</p>
+    <a href="/app/" class="btn-primary">▶ Launch SQL Sandbox</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">© 2026 sqlnest. Built for business analysts learning SQL.</div>
+    <div class="footer-links">
+      <a href="https://github.com/sqlnest/sqlnest" target="_blank">GitHub</a>
+      <a href="/app/">SQL Sandbox</a>
+      <a href="mailto:hello@sqlnest.dev">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    function handleEmailSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value;
+      // TODO: Replace with your ConvertKit/Mailchimp form action
+      // For now, show a success message
+      const form = e.target;
+      form.innerHTML = '<p style="color: var(--green); font-weight: 600; font-size: 16px;">✅ Check your inbox! Your challenges are on the way.</p>';
+      // In production, you'd POST to ConvertKit/Mailchimp here
+      console.log('Email captured:', email);
+    }
+  </script>
+
 </body>
 </html>
