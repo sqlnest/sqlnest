@@ -9,6 +9,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('clear-btn').addEventListener('click', () => Editor.setQuery(''));
     document.getElementById('reset-btn').addEventListener('click', resetDatabase);
 
+    // Small screens: panels are stacked, so jump between the lists and the challenge
+    document.getElementById('jump-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('challenge-list').addEventListener('click', (e) => {
+      if (e.target.closest('.challenge-item') && window.matchMedia('(max-width: 900px)').matches) {
+        document.getElementById('challenge-panel').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
     const datasetSelect = document.getElementById('dataset-select');
     if (datasetSelect) {
       datasetSelect.addEventListener('change', async (e) => {
