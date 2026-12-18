@@ -22,6 +22,9 @@ async function loadForDataset(datasetName) {
   } catch (err) {
     console.error('Failed to load challenges:', err);
     challenges = [];
+    Progress.setChallenges(challenges);
+    renderChallengeList();
+    Progress.updateStats();
   }
 }
 
@@ -38,6 +41,11 @@ function renderChallengeList() {
     div.addEventListener('click', () => selectChallenge(ch, div));
     container.appendChild(div);
   });
+}
+
+function closeChallenge() {
+  currentChallenge = null;
+  document.getElementById('challenge-panel').classList.add('hidden');
 }
 
 function selectChallenge(ch, element) {
@@ -213,4 +221,4 @@ function formatError(msg) {
   return msg;
 }
 
-window.Challenges = { init, loadForDataset };
+window.Challenges = { init, loadForDataset, closeChallenge };

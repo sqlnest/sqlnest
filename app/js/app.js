@@ -21,10 +21,30 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const datasetSelect = document.getElementById('dataset-select');
     if (datasetSelect) {
-      datasetSelect.addEventListener('change', async (e) => {
-        await DB.loadDataset(e.target.value);
-        Challenges.loadForDataset(e.target.value);
-        renderSchema(e.target.value);
+      let currentDataset = 'ecommerce';
+      datasetSelect.value = currentDataset; // some browsers restore the old choice on refresh
+      datasetSelect.addEventListener('change', async () => {
+        const dataset = datasetSelect.value;
+        const errorDisplay = document.getElementById('error-display');
+        datasetSelect.disabled = true; // one switch at a time
+        errorDisplay.classList.add('hidden');
+        try {
+          await DB.loadDataset(dataset);
+          currentDataset = dataset;
+          Challenges.closeChallenge();
+          Editor.setQuery('');
+          document.getElementById('results-table').innerHTML = '';
+          document.getElementById('results-info').textContent = '';
+          renderSchema(dataset);
+          await Challenges.loadForDataset(dataset);
+        } catch (err) {
+          console.error('Dataset switch failed:', err);
+          datasetSelect.value = currentDataset;
+          errorDisplay.textContent = "That dataset couldn't load. Check your internet connection, then try again.";
+          errorDisplay.classList.remove('hidden');
+        } finally {
+          datasetSelect.disabled = false;
+        }
       });
     }
 

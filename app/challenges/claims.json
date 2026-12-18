@@ -1,0 +1,284 @@
+[
+  {
+    "id": "hc-001",
+    "title": "Meet the Members",
+    "difficulty": "beginner",
+    "question": "Select all columns from the members table. Limit to 10 rows.",
+    "hints": [
+      "Use SELECT * to get all columns, and LIMIT to restrict the number of rows.",
+      "SELECT * FROM members LIMIT 10"
+    ],
+    "expectedColumns": [
+      "member_id",
+      "subscriber_id",
+      "first_name",
+      "last_name",
+      "date_of_birth",
+      "gender",
+      "relationship",
+      "state",
+      "group_id",
+      "plan_id",
+      "coverage_start",
+      "coverage_end"
+    ],
+    "expectedRowCount": 10,
+    "validationQuery": "SELECT * FROM members LIMIT 10"
+  },
+  {
+    "id": "hc-002",
+    "title": "Denied Claims",
+    "difficulty": "beginner",
+    "question": "Find all denied claims. Show claim_id, service_date, and denial_reason.",
+    "hints": [
+      "You need a WHERE clause to filter by status.",
+      "The status column stores 'Paid', 'Denied', or 'Pending'.",
+      "SELECT claim_id, service_date, denial_reason FROM claims WHERE status = 'Denied'"
+    ],
+    "expectedColumns": [
+      "claim_id",
+      "service_date",
+      "denial_reason"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT claim_id, service_date, denial_reason FROM claims WHERE status = 'Denied'"
+  },
+  {
+    "id": "hc-003",
+    "title": "High-Dollar Claims",
+    "difficulty": "beginner",
+    "question": "Claims over a set dollar amount often get an extra review. Find all claims with a billed amount over $20,000. Show claim_id, claim_type, and billed_amount. Order by billed amount descending.",
+    "hints": [
+      "Use a WHERE clause with a comparison operator (>). Leave out the $ and the comma.",
+      "Order the results with ORDER BY ... DESC.",
+      "SELECT claim_id, claim_type, billed_amount FROM claims WHERE billed_amount > 20000 ORDER BY billed_amount DESC"
+    ],
+    "expectedColumns": [
+      "claim_id",
+      "claim_type",
+      "billed_amount"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT claim_id, claim_type, billed_amount FROM claims WHERE billed_amount > 20000 ORDER BY billed_amount DESC"
+  },
+  {
+    "id": "hc-004",
+    "title": "Claims by Status",
+    "difficulty": "beginner",
+    "question": "Count how many claims there are for each status. Show status and the count. Order by count descending.",
+    "hints": [
+      "You need GROUP BY to group rows by status, and COUNT(*) to count them.",
+      "SELECT status, COUNT(*) as claim_count FROM claims GROUP BY status ORDER BY claim_count DESC"
+    ],
+    "expectedColumns": [
+      "status",
+      "claim_count"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT status, COUNT(*) as claim_count FROM claims GROUP BY status ORDER BY claim_count DESC"
+  },
+  {
+    "id": "hc-005",
+    "title": "Claims Still Pending",
+    "difficulty": "intermediate",
+    "question": "A claim has no processed_date until it is paid or denied. Find the claims that have not been processed. Show claim_id, received_date, and billed_amount. Order by received_date, oldest first.",
+    "hints": [
+      "Missing dates are stored as NULL.",
+      "You can't use = NULL. Use IS NULL instead.",
+      "SELECT claim_id, received_date, billed_amount FROM claims WHERE processed_date IS NULL ORDER BY received_date"
+    ],
+    "expectedColumns": [
+      "claim_id",
+      "received_date",
+      "billed_amount"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT claim_id, received_date, billed_amount FROM claims WHERE processed_date IS NULL ORDER BY received_date"
+  },
+  {
+    "id": "hc-006",
+    "title": "Top Denial Reasons",
+    "difficulty": "intermediate",
+    "question": "Why are claims being denied? For denied claims, show each denial reason, the number of claims, and the total billed amount rounded to 2 decimals. Order by number of claims descending.",
+    "hints": [
+      "Filter to denied claims with WHERE first, then GROUP BY denial_reason.",
+      "Use COUNT(*) and ROUND(SUM(billed_amount), 2).",
+      "SELECT denial_reason, COUNT(*) as claim_count, ROUND(SUM(billed_amount), 2) as total_billed FROM claims WHERE status = 'Denied' GROUP BY denial_reason ORDER BY claim_count DESC"
+    ],
+    "expectedColumns": [
+      "denial_reason",
+      "claim_count",
+      "total_billed"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT denial_reason, COUNT(*) as claim_count, ROUND(SUM(billed_amount), 2) as total_billed FROM claims WHERE status = 'Denied' GROUP BY denial_reason ORDER BY claim_count DESC"
+  },
+  {
+    "id": "hc-007",
+    "title": "Members with No Claims",
+    "difficulty": "intermediate",
+    "question": "Find members who have never had a claim. Show member_id, first name, and last name.",
+    "hints": [
+      "You want all members, even those without matching claims. That calls for a LEFT JOIN.",
+      "LEFT JOIN members to claims, then keep the rows where claim_id IS NULL.",
+      "SELECT m.member_id, m.first_name, m.last_name FROM members m LEFT JOIN claims c ON m.member_id = c.member_id WHERE c.claim_id IS NULL"
+    ],
+    "expectedColumns": [
+      "member_id",
+      "first_name",
+      "last_name"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT m.member_id, m.first_name, m.last_name FROM members m LEFT JOIN claims c ON m.member_id = c.member_id WHERE c.claim_id IS NULL"
+  },
+  {
+    "id": "hc-008",
+    "title": "Top 10 Providers by Paid Amount",
+    "difficulty": "intermediate",
+    "question": "Find the 10 providers who were paid the most. Show provider name, specialty, and total paid rounded to 2 decimals. Order by total paid descending.",
+    "hints": [
+      "JOIN claims to providers, then GROUP BY provider.",
+      "Use ROUND(SUM(c.paid_amount), 2). SUM ignores the NULLs on pending claims.",
+      "Finish with ORDER BY ... DESC and LIMIT 10.",
+      "SELECT p.provider_name, p.specialty, ROUND(SUM(c.paid_amount), 2) as total_paid FROM claims c JOIN providers p ON c.provider_id = p.provider_id GROUP BY p.provider_id ORDER BY total_paid DESC LIMIT 10"
+    ],
+    "expectedColumns": [
+      "provider_name",
+      "specialty",
+      "total_paid"
+    ],
+    "expectedRowCount": 10,
+    "validationQuery": "SELECT p.provider_name, p.specialty, ROUND(SUM(c.paid_amount), 2) as total_paid FROM claims c JOIN providers p ON c.provider_id = p.provider_id GROUP BY p.provider_id ORDER BY total_paid DESC LIMIT 10"
+  },
+  {
+    "id": "hc-009",
+    "title": "Paid by Service Category",
+    "difficulty": "intermediate",
+    "question": "Where does the money go? Using claim lines, show each service category, the number of lines, and the total paid rounded to 2 decimals. Order by total paid descending.",
+    "hints": [
+      "Everything you need is in the claim_lines table.",
+      "GROUP BY service_category, then use COUNT(*) and ROUND(SUM(paid_amount), 2).",
+      "SELECT service_category, COUNT(*) as line_count, ROUND(SUM(paid_amount), 2) as total_paid FROM claim_lines GROUP BY service_category ORDER BY total_paid DESC"
+    ],
+    "expectedColumns": [
+      "service_category",
+      "line_count",
+      "total_paid"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT service_category, COUNT(*) as line_count, ROUND(SUM(paid_amount), 2) as total_paid FROM claim_lines GROUP BY service_category ORDER BY total_paid DESC"
+  },
+  {
+    "id": "hc-010",
+    "title": "Active Members by Employer",
+    "difficulty": "intermediate",
+    "question": "Count each employer group's active members on 2024-12-31. Members are active if their coverage started on or before that date and either has no end date or ends on or after it. Show group name and the count. Order by count descending.",
+    "hints": [
+      "JOIN members to employer_groups, then GROUP BY group.",
+      "A NULL coverage_end means the member is still covered.",
+      "Put parentheses around the OR: (coverage_end IS NULL OR coverage_end >= '2024-12-31').",
+      "SELECT g.group_name, COUNT(*) as active_members FROM members m JOIN employer_groups g ON m.group_id = g.group_id WHERE m.coverage_start <= '2024-12-31' AND (m.coverage_end IS NULL OR m.coverage_end >= '2024-12-31') GROUP BY g.group_id ORDER BY active_members DESC"
+    ],
+    "expectedColumns": [
+      "group_name",
+      "active_members"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT g.group_name, COUNT(*) as active_members FROM members m JOIN employer_groups g ON m.group_id = g.group_id WHERE m.coverage_start <= '2024-12-31' AND (m.coverage_end IS NULL OR m.coverage_end >= '2024-12-31') GROUP BY g.group_id ORDER BY active_members DESC"
+  },
+  {
+    "id": "hc-011",
+    "title": "Claim Turnaround Time",
+    "difficulty": "intermediate",
+    "question": "How long does it take to process a claim? For processed claims, show each claim type and the average number of days from received_date to processed_date, rounded to 1 decimal.",
+    "hints": [
+      "Use julianday() to turn dates into numbers you can subtract.",
+      "julianday(processed_date) - julianday(received_date) gives the days. Pending claims give NULL, which AVG ignores.",
+      "SELECT claim_type, ROUND(AVG(julianday(processed_date) - julianday(received_date)), 1) as avg_days FROM claims WHERE processed_date IS NOT NULL GROUP BY claim_type"
+    ],
+    "expectedColumns": [
+      "claim_type",
+      "avg_days"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT claim_type, ROUND(AVG(julianday(processed_date) - julianday(received_date)), 1) as avg_days FROM claims WHERE processed_date IS NOT NULL GROUP BY claim_type"
+  },
+  {
+    "id": "hc-012",
+    "title": "Possible Duplicate Claims",
+    "difficulty": "advanced",
+    "question": "Find claims that may have been submitted more than once: the same member, provider, and service date on more than one claim. Show member_id, provider_id, service_date, and the number of claims.",
+    "hints": [
+      "GROUP BY can use more than one column.",
+      "HAVING filters groups after they are counted. WHERE can't do that.",
+      "SELECT member_id, provider_id, service_date, COUNT(*) as claim_count FROM claims GROUP BY member_id, provider_id, service_date HAVING COUNT(*) > 1"
+    ],
+    "expectedColumns": [
+      "member_id",
+      "provider_id",
+      "service_date",
+      "claim_count"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT member_id, provider_id, service_date, COUNT(*) as claim_count FROM claims GROUP BY member_id, provider_id, service_date HAVING COUNT(*) > 1"
+  },
+  {
+    "id": "hc-013",
+    "title": "Claims After Coverage Ended",
+    "difficulty": "advanced",
+    "question": "Find claims where the service happened after the member's coverage ended. Show claim_id, member_id, service_date, coverage_end, and status. Order by claim_id.",
+    "hints": [
+      "JOIN claims to members so you can compare the two dates.",
+      "Dates stored as YYYY-MM-DD compare correctly with > and <. Members with a NULL coverage_end drop out by themselves.",
+      "SELECT c.claim_id, c.member_id, c.service_date, m.coverage_end, c.status FROM claims c JOIN members m ON c.member_id = m.member_id WHERE c.service_date > m.coverage_end ORDER BY c.claim_id"
+    ],
+    "expectedColumns": [
+      "claim_id",
+      "member_id",
+      "service_date",
+      "coverage_end",
+      "status"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT c.claim_id, c.member_id, c.service_date, m.coverage_end, c.status FROM claims c JOIN members m ON c.member_id = m.member_id WHERE c.service_date > m.coverage_end ORDER BY c.claim_id"
+  },
+  {
+    "id": "hc-014",
+    "title": "Denial Rate by Provider",
+    "difficulty": "advanced",
+    "question": "For providers with at least 50 processed claims (paid or denied), show provider name, processed claims, denied claims, and denial rate as a percentage rounded to 1 decimal. Order by denial rate descending.",
+    "hints": [
+      "Leave out pending claims with WHERE status <> 'Pending'.",
+      "Count only denials with SUM(CASE WHEN status = 'Denied' THEN 1 ELSE 0 END).",
+      "Multiply by 100.0, not 100. Dividing whole numbers in SQLite drops the decimals.",
+      "SELECT p.provider_name, COUNT(*) as processed_claims, SUM(CASE WHEN c.status = 'Denied' THEN 1 ELSE 0 END) as denied_claims, ROUND(100.0 * SUM(CASE WHEN c.status = 'Denied' THEN 1 ELSE 0 END) / COUNT(*), 1) as denial_rate FROM claims c JOIN providers p ON c.provider_id = p.provider_id WHERE c.status <> 'Pending' GROUP BY p.provider_id HAVING COUNT(*) >= 50 ORDER BY denial_rate DESC"
+    ],
+    "expectedColumns": [
+      "provider_name",
+      "processed_claims",
+      "denied_claims",
+      "denial_rate"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "SELECT p.provider_name, COUNT(*) as processed_claims, SUM(CASE WHEN c.status = 'Denied' THEN 1 ELSE 0 END) as denied_claims, ROUND(100.0 * SUM(CASE WHEN c.status = 'Denied' THEN 1 ELSE 0 END) / COUNT(*), 1) as denial_rate FROM claims c JOIN providers p ON c.provider_id = p.provider_id WHERE c.status <> 'Pending' GROUP BY p.provider_id HAVING COUNT(*) >= 50 ORDER BY denial_rate DESC"
+  },
+  {
+    "id": "hc-015",
+    "title": "Highest-Cost Member in Each Plan",
+    "difficulty": "advanced",
+    "question": "For each plan, find the member with the highest total paid amount. Show plan name, member_id, and total paid rounded to 2 decimals. Order by total paid descending.",
+    "hints": [
+      "First add up paid_amount per member in a CTE (a WITH query).",
+      "Then number the members within each plan: ROW_NUMBER() OVER (PARTITION BY plan_id ORDER BY total_paid DESC).",
+      "Keep only the rows numbered 1, then JOIN to plans for the name.",
+      "WITH member_totals AS (SELECT m.plan_id, m.member_id, ROUND(SUM(c.paid_amount), 2) as total_paid FROM members m JOIN claims c ON m.member_id = c.member_id GROUP BY m.member_id), ranked AS (SELECT plan_id, member_id, total_paid, ROW_NUMBER() OVER (PARTITION BY plan_id ORDER BY total_paid DESC) as position FROM member_totals WHERE total_paid IS NOT NULL) SELECT p.plan_name, r.member_id, r.total_paid FROM ranked r JOIN plans p ON r.plan_id = p.plan_id WHERE r.position = 1 ORDER BY r.total_paid DESC"
+    ],
+    "expectedColumns": [
+      "plan_name",
+      "member_id",
+      "total_paid"
+    ],
+    "expectedRowCount": null,
+    "validationQuery": "WITH member_totals AS (SELECT m.plan_id, m.member_id, ROUND(SUM(c.paid_amount), 2) as total_paid FROM members m JOIN claims c ON m.member_id = c.member_id GROUP BY m.member_id), ranked AS (SELECT plan_id, member_id, total_paid, ROW_NUMBER() OVER (PARTITION BY plan_id ORDER BY total_paid DESC) as position FROM member_totals WHERE total_paid IS NOT NULL) SELECT p.plan_name, r.member_id, r.total_paid FROM ranked r JOIN plans p ON r.plan_id = p.plan_id WHERE r.position = 1 ORDER BY r.total_paid DESC"
+  }
+]

@@ -22,7 +22,7 @@ function isCompleted(challengeId) {
 
 function updateStats() {
   const saved = JSON.parse(localStorage.getItem('sql-practice-progress') || '{}');
-  const completed = Object.keys(saved).length;
+  const completed = progressChallenges.filter(c => saved[c.id]?.completed).length; // this dataset only
   const total = progressChallenges.length || 0;
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
