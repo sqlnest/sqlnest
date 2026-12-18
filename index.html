@@ -96,6 +96,7 @@
       gap: 60px;
       align-items: center;
     }
+    .hero > * { min-width: 0; } /* let columns shrink so long code lines don't widen the page */
     .hero-content h1 {
       font-size: 48px;
       font-weight: 800;
@@ -358,6 +359,9 @@
       .challenge-list { grid-template-columns: 1fr; }
       .email-form { flex-direction: column; }
       footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      nav .nav-links a:not(.btn-nav) { display: none; }
     }
   </style>
 </head>
