@@ -1,4 +1,4 @@
-let challenges = [];
+let progressChallenges = [];
 
 function init() {
   const saved = JSON.parse(localStorage.getItem('sql-practice-progress') || '{}');
@@ -23,7 +23,7 @@ function isCompleted(challengeId) {
 function updateStats() {
   const saved = JSON.parse(localStorage.getItem('sql-practice-progress') || '{}');
   const completed = Object.keys(saved).length;
-  const total = challenges.length || 0;
+  const total = progressChallenges.length || 0;
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
   const statsEl = document.getElementById('progress-stats');
@@ -36,4 +36,4 @@ function updateStats() {
   }
 }
 
-window.Progress = { init, markComplete, isCompleted, updateStats, setChallenges: (c) => { challenges = c; } };
+window.Progress = { init, markComplete, isCompleted, updateStats, setChallenges: (c) => { progressChallenges = c; } };
