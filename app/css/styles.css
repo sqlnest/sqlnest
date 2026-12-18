@@ -27,7 +27,9 @@ header select { padding: 6px 12px; border-radius: 6px; background: #313244; colo
   color: #89b4fa;
   text-decoration: none;
   margin-right: 16px;
+  white-space: nowrap;
 }
+.logo-link img { width: 40px; height: 40px; vertical-align: middle; margin-right: 8px; }
 .logo-link:hover { color: #b4d0fb; }
 
 main {
@@ -142,4 +144,9 @@ h2:first-child { margin-top: 0; }
   #editor-container .CodeMirror { height: 100%; font-size: 16px; } /* iPhones may zoom in on text under 16px */
   #feedback-display { overflow-x: auto; }
   .shortcut { display: none; }
+}
+
+/* Phones: no room for the title beside the logo, so hide it visually (screen readers still get it) */
+@media (max-width: 680px) {
+  header h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
