@@ -53,7 +53,7 @@ aside, section { padding: 16px; overflow-y: auto; }
 #clear-btn { background: #45475a; color: #cdd6f4; }
 #reset-btn { background: #f38ba8; color: #1e1e2e; }
 
-#results-table { overflow-x: auto; margin-top: 8px; }
+#results-table { overflow: auto; margin-top: 8px; }
 #results-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
 #results-table th, #results-table td { padding: 6px 10px; border: 1px solid #313244; text-align: left; white-space: nowrap; }
 #results-table th { background: #313244; font-weight: 600; position: sticky; top: 0; }
@@ -132,6 +132,15 @@ h2:first-child { margin-top: 0; }
 
 #jump-btn { display: none; }
 
+/* Larger screens: results fill the space under the buttons and scroll inside their own box,
+   so the sideways scrollbar stays in reach */
+@media (min-width: 901px) {
+  #editor-section { display: flex; flex-direction: column; }
+  #editor-section > * { flex-shrink: 0; }
+  #results-container { order: 1; flex: 1 0 220px; height: 0; display: flex; flex-direction: column; } /* order: errors show above the empty results space */
+  #results-table { min-height: 0; }
+}
+
 /* Small screens: one scrolling column (challenge, editor + results, then schema and challenge list) */
 @media (max-width: 900px) {
   body { height: auto; min-height: 100vh; }
@@ -143,6 +152,7 @@ h2:first-child { margin-top: 0; }
   #sidebar { order: 3; border-right: none; border-top: 1px solid #313244; }
   #editor-container { height: 220px; }
   #editor-container .CodeMirror { height: 100%; font-size: 16px; } /* iPhones may zoom in on text under 16px */
+  #results-table { max-height: 60vh; }
   #feedback-display { overflow-x: auto; }
   .shortcut { display: none; }
 }
