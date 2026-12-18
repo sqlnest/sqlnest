@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>sqlnest — SQL Practice for Business Analysts</title>
-  <meta name="description" content="Practice SQL with realistic datasets. 15 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
+  <meta name="description" content="Practice SQL with realistic online store and health insurance claims data. 30 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
   <link rel="icon" type="image/png" href="/favicon.png">
 
   <!-- Open Graph (link previews on social media) -->
   <meta property="og:title" content="sqlnest — SQL Practice for Business Analysts">
-  <meta property="og:description" content="Practice SQL with realistic datasets. 15 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
+  <meta property="og:description" content="Practice SQL with realistic online store and health insurance claims data. 30 guided challenges from beginner to advanced. Free, browser-based, no setup required.">
   <meta property="og:image" content="https://sqlnest.dev/favicon.png">
   <meta property="og:url" content="https://sqlnest.dev">
   <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="sqlnest — SQL Practice for Business Analysts">
-  <meta name="twitter:description" content="Practice SQL with realistic datasets. 15 guided challenges. Free, browser-based.">
+  <meta name="twitter:description" content="Practice SQL with realistic online store and health insurance claims data. 30 guided challenges. Free, browser-based.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -324,6 +324,7 @@
       .hero { grid-template-columns: 1fr; padding: 40px 20px; gap: 32px; }
       .hero-content h1 { font-size: 32px; }
       .stats { grid-template-columns: repeat(2, 1fr); padding: 0 20px 40px; }
+      .stat { padding: 24px 12px; }
       .feature-grid { grid-template-columns: 1fr; }
       .challenge-list { grid-template-columns: 1fr; }
       footer { flex-direction: column; text-align: center; }
@@ -357,7 +358,7 @@
   <section class="hero">
     <div class="hero-content">
       <h1>Learn SQL by <span class="highlight">doing</span>, not watching</h1>
-      <p>Practice with realistic business data. 15 guided challenges from beginner to advanced. Runs in your browser — no setup, no installation, no cost.</p>
+      <p>Practice with realistic online store and health insurance claims data. 30 guided challenges from beginner to advanced. Runs in your browser — no setup, no installation, no cost.</p>
       <div class="hero-buttons">
         <a href="/app/" class="btn-primary">▶ Launch SQL Sandbox</a>
         <a href="#email" class="btn-secondary">Get Free Challenges</a>
@@ -384,15 +385,15 @@
   <!-- Stats -->
   <div class="stats">
     <div class="stat">
-      <div class="number">500</div>
-      <div class="label">Customers</div>
-    </div>
-    <div class="stat">
       <div class="number">5,000</div>
-      <div class="label">Orders</div>
+      <div class="label">Store Orders</div>
     </div>
     <div class="stat">
-      <div class="number">15</div>
+      <div class="number">6,000</div>
+      <div class="label">Insurance Claims</div>
+    </div>
+    <div class="stat">
+      <div class="number">30</div>
       <div class="label">Challenges</div>
     </div>
     <div class="stat">
@@ -408,18 +409,18 @@
     <div class="feature-grid">
       <div class="feature-card">
         <div class="feature-icon">🗄️</div>
-        <h3>Realistic Data</h3>
-        <p>500 customers, 200 products, 5,000 orders, and 2,000+ reviews. Not toy data — real business scenarios.</p>
+        <h3>Two Realistic Datasets</h3>
+        <p>An online store with customers, orders, and reviews, and a health insurer with members, providers, and claims. All fictional, built around real business scenarios.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🎯</div>
         <h3>Guided Challenges</h3>
-        <p>15 challenges from beginner to advanced. JOINs, window functions, CTEs, RFM analysis, and more.</p>
+        <p>30 challenges from beginner to advanced. JOINs, window functions, CTEs, RFM analysis, denial rates, and more.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">💡</div>
         <h3>Tiered Hints</h3>
-        <p>Stuck? Get hints that guide you without giving away the answer. Learn by struggling, not copying.</p>
+        <p>Stuck? Get hints one at a time, from a small nudge to the full solution.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
@@ -441,30 +442,30 @@
 
   <!-- Challenges Preview -->
   <section class="challenges-section" id="challenges">
-    <h2>15 challenges, 3 difficulty levels</h2>
-    <p class="subtitle">From "SELECT all customers" to "RFM segmentation" — there's something for everyone.</p>
+    <h2>30 challenges, 3 difficulty levels</h2>
+    <p class="subtitle">15 with online store data and 15 with health insurance claims. Here's a sample.</p>
     <div class="challenge-list">
       <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> All Customers</div>
-      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> US Customers Only</div>
-      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> Premium Products</div>
       <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> Order Status Breakdown</div>
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> Denied Claims</div>
+      <div class="challenge-tag"><span class="difficulty-badge beginner">B</span> High-Dollar Claims</div>
       <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Customers with No Orders</div>
-      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Top 10 by Revenue</div>
-      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Revenue by Category</div>
       <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Monthly Order Trend</div>
-      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> High-Value Customers</div>
-      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Product Review Summary</div>
-      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Customer Ranking (Window Fn)</div>
-      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Month-over-Month Growth</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Top Denial Reasons</div>
+      <div class="challenge-tag"><span class="difficulty-badge intermediate">I</span> Claim Turnaround Time</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Customer Ranking by Spending</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> RFM Segmentation</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Possible Duplicate Claims</div>
+      <div class="challenge-tag"><span class="difficulty-badge advanced">A</span> Denial Rate by Provider</div>
     </div>
     <div style="text-align: center; margin-top: 24px;">
-      <a href="/app/" class="btn-primary">Try All 15 Challenges →</a>
+      <a href="/app/" class="btn-primary">Try All 30 Challenges →</a>
     </div>
   </section>
 
   <!-- Free Challenges (email signup was removed until an email service is connected) -->
   <section class="email-section" id="email">
-    <h2>Try 15 free SQL challenges</h2>
+    <h2>Try 30 free SQL challenges</h2>
     <p>Work through guided challenges from beginner to advanced, with hints and instant answer checking. No signup needed.</p>
     <a href="/app/" class="btn-primary">Start the Challenges</a>
   </section>
