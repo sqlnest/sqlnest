@@ -33,6 +33,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('App ready');
   } catch (err) {
     console.error('Init failed:', err);
+    const errorDisplay = document.getElementById('error-display');
+    errorDisplay.textContent = "The practice tool couldn't load. Check your internet connection, then refresh the page.";
+    errorDisplay.classList.remove('hidden');
   }
 });
 

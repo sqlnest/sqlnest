@@ -51,11 +51,11 @@ const SCHEMAS = {
 };
 
 async function initDatabase() {
-  const config = {
-    locateFile: filename => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${filename}`
-  };
+  // Download the engine ourselves: if sql.js's own download fails, it hangs instead of reporting an error
+  const engine = await fetch('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.wasm');
+  if (!engine.ok) throw new Error('Failed to load database engine');
 
-  SQL = await initSqlJs(config);
+  SQL = await initSqlJs({ wasmBinary: await engine.arrayBuffer() });
   db = new SQL.Database();
   await loadDataset('ecommerce');
   console.log('Database initialized');
@@ -69,7 +69,10 @@ async function loadDataset(datasetName) {
   const response = await fetch(`data/${datasetName}.sql`);
   if (!response.ok) throw new Error(`Failed to load dataset: ${datasetName}`);
   const sql = await response.text();
-  db.exec(sql);
+  // One transaction: much faster than committing every INSERT separately
+  db.run('BEGIN');
+  db.run(sql);
+  db.run('COMMIT');
 
   console.log(`Loaded dataset: ${datasetName}`);
   return db;
