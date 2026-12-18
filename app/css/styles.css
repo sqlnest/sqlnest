@@ -34,7 +34,7 @@ header select { padding: 6px 12px; border-radius: 6px; background: #313244; colo
 
 main {
   display: grid;
-  grid-template-columns: 240px 1fr 340px;
+  grid-template-columns: 240px auto minmax(0, 1fr); /* lists, challenge (no space while hidden), editor */
   flex: 1;
   overflow: hidden;
 }
@@ -42,7 +42,8 @@ main {
 aside, section { padding: 16px; overflow-y: auto; }
 
 #sidebar { background: #181825; border-right: 1px solid #313244; }
-#challenge-panel { background: #181825; border-left: 1px solid #313244; }
+#challenge-panel { grid-column: 2; width: 340px; background: #181825; border-right: 1px solid #313244; }
+#editor-section { grid-column: 3; }
 #challenge-panel.hidden { display: none; }
 
 #editor-container { height: 320px; border: 1px solid #313244; border-radius: 8px; overflow: hidden; }
@@ -137,7 +138,7 @@ h2:first-child { margin-top: 0; }
   main { display: flex; flex-direction: column; overflow: visible; }
   aside, section { overflow: visible; }
   #jump-btn { display: block; order: 0; margin: 12px 16px 0; padding: 10px; border: 1px solid #45475a; border-radius: 6px; background: #313244; color: #89b4fa; font-size: 14px; font-weight: 600; cursor: pointer; }
-  #challenge-panel { order: 1; border-left: none; border-bottom: 1px solid #313244; margin-top: 12px; }
+  #challenge-panel { order: 1; width: auto; border-right: none; border-bottom: 1px solid #313244; margin-top: 12px; }
   #editor-section { order: 2; }
   #sidebar { order: 3; border-right: none; border-top: 1px solid #313244; }
   #editor-container { height: 220px; }

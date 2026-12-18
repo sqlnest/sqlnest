@@ -28,6 +28,19 @@
       <div id="progress-stats"></div>
     </aside>
 
+    <aside id="challenge-panel" class="hidden">
+      <h2 id="challenge-title"></h2>
+      <p id="challenge-question"></p>
+      <div class="challenge-actions">
+        <button id="hint-btn">💡 Get Hint</button>
+        <button id="check-btn">✓ Check Answer</button>
+        <button id="expected-btn">👁 Show Expected Output</button>
+        <button id="solution-btn">🔓 Show Solution</button>
+      </div>
+      <div id="hint-display"></div>
+      <div id="feedback-display"></div>
+    </aside>
+
     <section id="editor-section">
       <div id="editor-container"></div>
       <div class="toolbar">
@@ -41,19 +54,6 @@
       </div>
       <div id="error-display" class="hidden"></div>
     </section>
-
-    <aside id="challenge-panel" class="hidden">
-      <h2 id="challenge-title"></h2>
-      <p id="challenge-question"></p>
-      <div class="challenge-actions">
-        <button id="hint-btn">💡 Get Hint</button>
-        <button id="check-btn">✓ Check Answer</button>
-        <button id="expected-btn">👁 Show Expected Output</button>
-        <button id="solution-btn">🔓 Show Solution</button>
-      </div>
-      <div id="hint-display"></div>
-      <div id="feedback-display"></div>
-    </aside>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
